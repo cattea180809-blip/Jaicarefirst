@@ -299,7 +299,6 @@
       <div class="nav-box"><a href="dashboard.html">Main Page</a></div>
       <div class="nav-box"><a href="profile.html">User Profile</a></div>
       <div class="nav-box"><a href="Radar Chart.html">Radar Chart</a></div>
-      <div class="nav-box"><a href="feedback.html">Feedback</a></div>
       <div class="nav-box logout">
         <button id="logoutSidebarBtn" type="button">Logout</button>
       </div>
@@ -353,7 +352,7 @@
             </div>
 
             <div class="actions">
-              <button id="saveProfileBtn" class="btn" type="button">บันทึกข้อมูลโปรไฟล์</button>
+              <button id="saveProfileBtn" class="btn" type="button">Save Changes</button>
               <div id="saveStatus" class="small-muted" role="status" aria-live="polite"></div>
             </div>
 
@@ -488,7 +487,7 @@
 
       async function saveProfileData() {
         if (!supabaseClient || !currentUser) {
-          alert('ต้องล็อกอินเพื่อบันทึกข้อมูล');
+          alert('You must be logged in to save profile data.');
           return;
         }
 
@@ -514,7 +513,7 @@
           await loadProfileAndStats();
         } catch (error) {
           console.error('Error saving profile:', error);
-          alert('เกิดข้อผิดพลาดขณะบันทึกข้อมูล');
+          alert('Failed to save data. Please try again.');
         }
       }
 
